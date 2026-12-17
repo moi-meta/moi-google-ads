@@ -1,0 +1,17 @@
+{
+  "name": "Sample",
+  "id": "org.example.googleads",
+  "version": "0.1.0",
+  "versionCode": 1,
+  "flavors": {
+    "play": {
+      "targets": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "values": {
+        "admobAppId": "ca-app-pub-3940256099942544~3347511713"
+      }
+    }
+  }
+}

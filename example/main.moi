@@ -1,0 +1,38 @@
+(import
+  moi/build
+  moi/view
+  moi/theme
+  moi-google-ads:ads)
+
+(defstruct Page
+  [serial 0]
+  [request #f]
+  [message "Waiting for banner"]
+  [privacy #f])
+
+(defevent update [page event]
+  (on (native-view key kind data width height)
+    => (cond
+         [(equal? kind "size") page]
+         [(equal? kind "privacy")
+          (Page-update page [privacy (equal? data "required")])]
+         [else (Page-update page [message kind])]))
+  (on (request action)
+    => (let ([next (+ 1 page.serial)])
+         (Page-update page
+           [serial next]
+           [request (action next)])))
+  (else => page))
+
+(defview screen [page]
+  (view/themed theme/day
+    (view/stack :screen :center :center
+      (view/column :controls 10 :center
+        (view/label :message page.message)
+        (if page.privacy
+          (view/button :options "Privacy options" (list 'request ads/privacy))
+          (view/spacer :no-options))
+        (view/button :refresh "Retry" (list 'request ads/retry)))
+      (ads/dock :banner "ca-app-pub-3940256099942544/6300978111" page.request))))
+
+(view/run (Page-new) update screen)
