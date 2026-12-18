@@ -15,7 +15,7 @@
     => (cond
          [(equal? kind "size") page]
          [(equal? kind "privacy")
-          (Page-update page [privacy (equal? data "required")])]
+           (Page-update page [privacy (equal? data "required")])]
          [else (Page-update page [message kind])]))
   (on (request action)
     => (let ([next (+ 1 page.serial)])
