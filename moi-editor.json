@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "libraries": {
+    "moi-google-ads": {
+      "privacy": {
+        "summary": "Request the UMP privacy options form from a user action. Show the control when the privacy event reports required.",
+        "returns": "A numbered request for the mounted banner or dock.",
+        "example": "(@ 2)"
+      },
+      "banner": {
+        "summary": "Place a 320 × 50 dp Android banner inline. Supply a stable key, vendor unit or zone ID and #f or a numbered request.",
+        "returns": "A sized view. Removing it destroys the placement.",
+        "example": "(@ :inline unit-id #f)"
+      },
+      "dock": {
+        "summary": "Place a banner at the bottom of the root stack. Pass a stable key, unit or zone ID and #f or a request.",
+        "returns": "A dock marker that reserves space after loading. Mount only one dock.",
+        "example": "(@ :footer unit-id #f)"
+      },
+      "retry": {
+        "summary": "Request a fresh banner after failure. Increase the positive serial on each user retry.",
+        "returns": "A request to pass to banner or dock.",
+        "example": "(@ 1)"
+      }
+    }
+  }
+}

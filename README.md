@@ -2,14 +2,16 @@
 
 AdMob banners with Google UMP consent and privacy options for moi Android apps.
 
-[Install 0.1.1](https://github.com/moi-meta/moi-google-ads/releases/tag/v0.1.1) with moi 0.60.1 or later in the 0.x series. Targets Android arm64-v8a and x86_64. This is an independent community adapter using moi’s experimental [native view host](https://github.com/moi-meta/moi/blob/v0.60.1/docs/native-views.md).
+[Install 0.1.2](https://github.com/moi-meta/moi-google-ads/releases/tag/v0.1.2) with moi 0.71.0 or later in the 0.x series. Targets Android arm64-v8a and x86_64. This is an independent community adapter using moi’s experimental [native view host](https://github.com/moi-meta/moi/blob/v0.60.1/docs/native-views.md).
+
+The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .` in your project to load it in VS Code and Zed. For an older SDK, keep the [previous release](https://github.com/moi-meta/moi-google-ads/releases/tag/v0.1.1).
 
 ## Try the [sample](example/main.moi)
 
 Copy [example](example/) into a writable directory and run the commands below there. The sample uses Google’s public [demo banner unit](https://developers.google.com/admob/android/test-ads) and demo app ID. Keep these for tests. For production replace the flavor’s `admobAppId` and the unit passed to `ads/dock` with the IDs for your app. Configure messages in AdMob. Public settings are visible in the APK. Never put signing keys, service credentials or server secrets in the manifest.
 
 ```sh
-moi add moi-google-ads@0.1.1 --flavor play
+moi add moi-google-ads@0.1.2 --flavor play
 moi build . --flavor play --target arm64-v8a --release --write-lock
 # Review the resolved dependencies and SHA-256 values before packaging.
 moi build . --flavor play --target arm64-v8a --release --offline
