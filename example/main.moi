@@ -4,24 +4,25 @@
   moi/theme
   moi-google-ads:ads)
 
-(defstruct Page
-  [serial 0]
-  [request #f]
-  [message "Waiting for banner"]
-  [privacy #f])
+(defstruct Page {
+  .serial 0
+  .request #f
+  .message "Waiting for banner"
+  .privacy #f
+})
 
 (defevent update [page event]
-  (on (native-view key kind data width height)
+  (on :native-view [key kind data width height]
     => (cond
-         [(equal? kind "size") page]
-         [(equal? kind "privacy")
-           (Page-update page [privacy (equal? data "required")])]
-         [else (Page-update page [message kind])]))
-  (on (request action)
-    => (let ([next (+ 1 page.serial)])
+         (when (equal? kind "size") => page)
+         (when (equal? kind "privacy") =>
+           (Page-update page {.privacy (equal? data "required")}))
+         (else => (Page-update page {.message kind}))))
+  (on :request [action]
+    => (let [next (+ 1 page.serial)]
          (Page-update page
-           [serial next]
-           [request (action next)])))
+           {.serial next
+             .request (action next)})))
   (else => page))
 
 (defview screen [page]

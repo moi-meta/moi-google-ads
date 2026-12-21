@@ -2,6 +2,8 @@
 
 AdMob banners with Google UMP consent and privacy options for moi Android apps.
 
+The [sample app](example/main.moi) on `main` uses [moi 0.83.0 syntax](https://github.com/moi-meta/moi/blob/v0.83.0/docs/language.md). For older SDKs, use the matching package tag.
+
 [Install 0.1.2](https://github.com/moi-meta/moi-google-ads/releases/tag/v0.1.2) with moi 0.71.0 or later in the 0.x series. Targets Android arm64-v8a and x86_64. This is an independent community adapter using moi’s experimental [native view host](https://github.com/moi-meta/moi/blob/v0.60.1/docs/native-views.md).
 
 The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .` in your project to load it in VS Code and Zed. For an older SDK, keep the [previous release](https://github.com/moi-meta/moi-google-ads/releases/tag/v0.1.1).
