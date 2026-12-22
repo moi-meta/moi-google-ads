@@ -1,26 +1,74 @@
 {
-  "schema": 1,
+  "schema": 2,
   "libraries": {
     "moi-google-ads": {
       "privacy": {
         "summary": "Request the UMP privacy options form from a user action. Show the control when the privacy event reports required.",
         "returns": "A numbered request for the mounted banner or dock.",
-        "example": "(@ 2)"
+        "example": "(@ 2)",
+        "parameters": {
+          "serial": {
+            "type": "integer",
+            "description": "Increase this positive request number for each action."
+          }
+        },
+        "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
+        "since": "0.1.0"
       },
       "banner": {
         "summary": "Place a 320 × 50 dp Android banner inline. Supply a stable key, vendor unit or zone ID and #f or a numbered request.",
         "returns": "A sized view. Removing it destroys the placement.",
-        "example": "(@ :inline unit-id #f)"
+        "example": "(@ :inline unit-id #f)",
+        "parameters": {
+          "key": {
+            "type": "key",
+            "description": "Stable identity across renders."
+          },
+          "unit": {
+            "type": "string",
+            "description": "Banner unit ID from the selected provider."
+          },
+          "action": {
+            "type": "request or #f",
+            "description": "Pending command for this control. Pass #f when idle."
+          }
+        },
+        "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
+        "since": "0.1.0"
       },
       "dock": {
         "summary": "Place a banner at the bottom of the root stack. Pass a stable key, unit or zone ID and #f or a request.",
         "returns": "A dock marker that reserves space after loading. Mount only one dock.",
-        "example": "(@ :footer unit-id #f)"
+        "example": "(@ :footer unit-id #f)",
+        "parameters": {
+          "key": {
+            "type": "key",
+            "description": "Stable identity across renders."
+          },
+          "unit": {
+            "type": "string",
+            "description": "Banner unit ID from the selected provider."
+          },
+          "action": {
+            "type": "request or #f",
+            "description": "Pending command for this control. Pass #f when idle."
+          }
+        },
+        "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
+        "since": "0.1.0"
       },
       "retry": {
         "summary": "Request a fresh banner after failure. Increase the positive serial on each user retry.",
         "returns": "A request to pass to banner or dock.",
-        "example": "(@ 1)"
+        "example": "(@ 1)",
+        "parameters": {
+          "serial": {
+            "type": "integer",
+            "description": "Increase this positive request number for each action."
+          }
+        },
+        "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
+        "since": "0.1.0"
       }
     }
   }
